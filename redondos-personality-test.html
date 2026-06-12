@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué disco de Los Redondos sos?</title>
+<meta name="description" content="Test de personalidad: descubrí qué disco de Los Redondos sos según tus respuestas.">
+<meta property="og:title" content="¿Qué disco de Los Redondos sos?">
+<meta property="og:description" content="Respondé 8 frases del Indio y descubrí tu disco. Con link a Spotify.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://TU_USUARIO.github.io/TU_REPO/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¿Qué disco de Los Redondos sos? Test de personalidad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://TU_USUARIO.github.io/TU_REPO/og-image.png">
+<meta name="twitter:title" content="¿Qué disco de Los Redondos sos?">
+<meta name="twitter:description" content="Respondé 8 frases del Indio y descubrí tu disco. Con link a Spotify.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¿Qué disco de Los Redondos sos? Test de personalidad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿Qué disco de Los Redondos sos?">
+<meta name="twitter:description" content="Respondé 8 frases del Indio y descubrí tu disco. Con link a Spotify.">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700;900&family=IBM+Plex+Mono:wght@400;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rojo: #CC0000;
+    --rojo-oscuro: #8B0000;
+    --rojo-brillante: #FF1A1A;
+    --negro: #0a0a0a;
+    --gris-oscuro: #111111;
+    --gris-medio: #222222;
+    --gris-claro: #888888;
+    --crema: #E8DCC8;
+    --blanco: #F0EBE3;
+  }
+
+  body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Fondo constructivista */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 60px,
+        rgba(204,0,0,0.03) 60px,
+        rgba(204,0,0,0.03) 61px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 40px 0 30px;
+    border-bottom: 3px solid var(--rojo);
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .header-estrella {
+    color: var(--rojo);
+    font-size: 28px;
+    letter-spacing: 6px;
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--blanco);
+  }
+
+  .header h1 span {
+    color: var(--rojo);
+    display: block;
+  }
+
+  .header-sub {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    color: var(--gris-claro);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .header-barra {
+    position: absolute;
+    right: 0; top: 40px;
+    width: 6px;
+    height: 100%;
+    background: var(--rojo);
+    display: none;
+  }
+
+  @media(min-width:500px){ .header-barra { display: block; } }
+
+  /* CITA INICIAL ALEATORIA */
+  .cita-intro {
+    border-left: 4px solid var(--rojo);
+    padding: 16px 20px;
+    margin-bottom: 40px;
+    background: rgba(204,0,0,0.05);
+  }
+
+  .cita-intro p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--crema);
+    font-style: italic;
+  }
+
+  .cita-intro .cancion {
+    margin-top: 8px;
+    font-size: 0.7rem;
+    color: var(--rojo);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-style: normal;
+  }
+
+  /* PROGRESO */
+  .progreso-wrap {
+    margin-bottom: 30px;
+  }
+
+  .progreso-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: var(--gris-claro);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .progreso-barra {
+    height: 3px;
+    background: var(--gris-medio);
+    position: relative;
+  }
+
+  .progreso-fill {
+    height: 100%;
+    background: var(--rojo);
+    transition: width 0.5s ease;
+  }
+
+  /* TARJETA DE PREGUNTA */
+  .pregunta-card {
+    border: 1px solid rgba(204,0,0,0.3);
+    background: var(--gris-oscuro);
+    padding: 32px;
+    margin-bottom: 28px;
+    position: relative;
+    transition: opacity 0.3s;
+  }
+
+  .pregunta-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--rojo);
+  }
+
+  .numero-pregunta {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 20px;
+  }
+
+  .frase-pregunta {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--blanco);
+    margin-bottom: 8px;
+  }
+
+  .instruccion {
+    font-size: 0.7rem;
+    color: var(--gris-claro);
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  /* ESCALA */
+  .escala {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .escala-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.6rem;
+    color: var(--gris-claro);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .escala-botones {
+    display: flex;
+    gap: 8px;
+  }
+
+  .escala-btn {
+    flex: 1;
+    aspect-ratio: 1;
+    border: 1px solid rgba(204,0,0,0.4);
+    background: transparent;
+    color: var(--gris-claro);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .escala-btn:hover {
+    border-color: var(--rojo);
+    color: var(--blanco);
+    background: rgba(204,0,0,0.1);
+  }
+
+  .escala-btn.activo {
+    background: var(--rojo);
+    border-color: var(--rojo);
+    color: var(--blanco);
+  }
+
+  .escala-btn:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  /* BOTÓN SIGUIENTE */
+  .btn-siguiente {
+    display: none;
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px;
+    background: var(--rojo);
+    color: var(--blanco);
+    border: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-siguiente:hover { background: var(--rojo-brillante); }
+  .btn-siguiente.visible { display: block; }
+
+  /* RESULTADO */
+  #resultado {
+    display: none;
+    animation: aparecer 0.6s ease;
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .resultado-header {
+    border-bottom: 3px solid var(--rojo);
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+  }
+
+  .resultado-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 12px;
+  }
+
+  .resultado-disco {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--blanco);
+    margin-bottom: 6px;
+  }
+
+  .resultado-año {
+    font-size: 0.75rem;
+    color: var(--gris-claro);
+    letter-spacing: 3px;
+  }
+
+  .resultado-descripcion {
+    background: rgba(204,0,0,0.07);
+    border-left: 4px solid var(--rojo);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--crema);
+  }
+
+  .resultado-cita-random {
+    border: 1px solid rgba(204,0,0,0.2);
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .resultado-cita-random::before {
+    content: '❝';
+    font-size: 2rem;
+    color: var(--rojo);
+    opacity: 0.4;
+    position: absolute;
+    top: 10px; left: 14px;
+    line-height: 1;
+  }
+
+  .cita-texto {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--blanco);
+    padding-left: 10px;
+    margin-bottom: 10px;
+  }
+
+  .cita-origen {
+    font-size: 0.65rem;
+    color: var(--rojo);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-left: 10px;
+  }
+
+  /* BOTONES DE ACCION */
+  .acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .btn-spotify {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #1DB954;
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 24px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+
+  .btn-spotify:hover { opacity: 0.88; }
+
+  .btn-spotify svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+  .compartir-titulo {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gris-claro);
+    margin-bottom: 10px;
+    margin-top: 6px;
+  }
+
+  .compartir-botones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-compartir {
+    flex: 1;
+    min-width: 100px;
+    padding: 12px 10px;
+    border: 1px solid rgba(204,0,0,0.4);
+    background: transparent;
+    color: var(--blanco);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-compartir:hover {
+    background: rgba(204,0,0,0.15);
+    border-color: var(--rojo);
+  }
+
+  .btn-repetir {
+    margin-top: 12px;
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid rgba(204,0,0,0.4);
+    color: var(--gris-claro);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-repetir:hover {
+    border-color: var(--rojo);
+    color: var(--blanco);
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 50px;
+    border-top: 1px solid var(--gris-medio);
+    padding-top: 20px;
+    font-size: 0.6rem;
+    color: #444;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* mobile */
+  @media(max-width:480px) {
+    .pregunta-card { padding: 22px 18px; }
+    .escala-botones { gap: 5px; }
+    .escala-btn { font-size: 0.95rem; }
+    .compartir-botones { flex-direction: column; }
+    .btn-compartir { min-width: unset; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <header class="header">
+    <div class="header-barra"></div>
+    <div class="header-estrella">★ ★ ★ ★ ★</div>
+    <h1>¿Qué disco de<span>Los Redondos</span>sos?</h1>
+    <p class="header-sub">Test de personalidad · Discografía 1985–2000</p>
+  </header>
+
+  <div class="cita-intro">
+    <p id="citaIntroPar"></p>
+    <div class="cancion" id="citaIntroCancion"></div>
+  </div>
+
+  <div id="testSection">
+    <div class="progreso-wrap">
+      <div class="progreso-label">
+        <span id="progresoTexto">Pregunta 1 de 8</span>
+        <span id="progresoNum">0%</span>
+      </div>
+      <div class="progreso-barra">
+        <div class="progreso-fill" id="progresoFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="pregunta-card" id="preguntaCard">
+      <div class="numero-pregunta" id="numeroPregunta">PREGUNTA 01</div>
+      <div class="frase-pregunta" id="frasePregunta"></div>
+      <div class="instruccion">¿Cuánto te identificás con esta frase? — 1: poco · 5: completamente</div>
+      <div class="escala">
+        <div class="escala-labels">
+          <span>Poco</span>
+          <span>Completamente</span>
+        </div>
+        <div class="escala-botones" id="escalaBotones">
+          <button class="escala-btn" onclick="elegir(1)">1</button>
+          <button class="escala-btn" onclick="elegir(2)">2</button>
+          <button class="escala-btn" onclick="elegir(3)">3</button>
+          <button class="escala-btn" onclick="elegir(4)">4</button>
+          <button class="escala-btn" onclick="elegir(5)">5</button>
+        </div>
+      </div>
+      <button class="btn-siguiente" id="btnSiguiente" onclick="siguiente()">
+        Siguiente →
+      </button>
+    </div>
+  </div>
+
+  <div id="resultado">
+    <div class="resultado-header">
+      <div class="resultado-eyebrow">Tu disco es</div>
+      <div class="resultado-disco" id="resDisco"></div>
+      <div class="resultado-año" id="resAnio"></div>
+    </div>
+
+    <div class="resultado-descripcion" id="resDesc"></div>
+
+    <div class="resultado-cita-random">
+      <div class="cita-texto" id="resCitaTexto"></div>
+      <div class="cita-origen" id="resCitaOrigen"></div>
+    </div>
+
+    <div class="acciones">
+      <a id="resSpotify" class="btn-spotify" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        Escuchar en Spotify
+      </a>
+
+      <div class="compartir-titulo">Compartir resultado</div>
+      <div class="compartir-botones">
+        <button class="btn-compartir" onclick="compartirTwitter()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.261 5.632 5.903-5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter / X
+        </button>
+        <button class="btn-compartir" onclick="compartirWhatsApp()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.1 1.523 5.824L.058 23.5l5.793-1.52A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.917 0-3.704-.5-5.254-1.374l-.376-.223-3.441.902.924-3.354-.247-.389A9.941 9.941 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          WhatsApp
+        </button>
+        <button class="btn-compartir" onclick="copiarLink()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+          <span id="btnCopiarTexto">Copiar link</span>
+        </button>
+      </div>
+    </div>
+
+    <button class="btn-repetir" onclick="reiniciar()">↩ Hacer el test de nuevo</button>
+  </div>
+
+  <footer class="footer">
+    <p>Test no oficial · Basado en la discografía de Los Redondos de Ricota · 1985 – 2000</p>
+  </footer>
+
+</div>
+
+<script>
+const DISCOS = [
+  {
+    nombre: "Gulp!",
+    anio: "1985 · Vinilo y casete",
+    spotify: "https://open.spotify.com/intl-es/album/1yfbnWxr2stypbpB3K0547?si=pwu3PCPITOWUrwn1mu9dyg",
+    descripcion: "Crudo, urgente, irreverente. Sos alguien que no necesita pulir nada para ser genuino. Llegaste antes que todos y lo sabés. Tu energia es punk antes de que punk tuviese nombre."
+  },
+  {
+    nombre: "Oktubre",
+    anio: "1986 · Vinilo y casete",
+    spotify: "https://open.spotify.com/intl-es/album/0TmPRZoau8M0QIfnMgwrlI?si=KXsBCvWGQOGF7JK7ClpsGQ",
+    descripcion: "Sos la contundencia de lo perfecto. No pifiás un punto. Político, apasionado, con la certeza de que el mundo puede y debe cambiar. Tenés la fuerza de lo histórico."
+  },
+  {
+    nombre: "Un Baión para el Ojo Idiota",
+    anio: "1988 · Vinilo, casete y CD",
+    spotify: "https://open.spotify.com/intl-es/album/6ETDkXNvthotL4pKkXFg4L?si=cgUGVrdKQRWSkpfPMen3IA",
+    descripcion: "Raro, sensual y sorpresivo. Sos el que mezcla géneros sin pedir permiso. Tenés un ritmo propio que nadie más entiende del todo, y eso te hace interesante."
+  },
+  {
+    nombre: "¡Bang! ¡Bang!... Estás Liquidado",
+    anio: "1989 · Vinilo, casete y CD",
+    spotify: "https://open.spotify.com/album/0lafFIfGSFtYsXFIVoIyl5?si=MKjAQahMRI-5i5ubf5eukQ",
+    descripcion: "Directo, sin escudos, feroz. Sos el que dice las cosas de frente aunque duelan. Tu honestidad intimida pero también libera. Rock puro, sin concesiones."
+  },
+  {
+    nombre: "La Mosca y la Sopa",
+    anio: "1991 · Vinilo, casete y CD",
+    spotify: "https://open.spotify.com/album/1JZBc7tWO3m3ryyToiLTdj?si=KpQ-tSg1TtWeheLj5fyY5w",
+    descripcion: "Irónico, lúcido y con una sonrisa torcida. Ves el absurdo del mundo y te reís, pero con lucidez. La crítica social más divertida y filosa de la discografía."
+  },
+  {
+    nombre: "Lobo Suelto",
+    anio: "1993 · Vinilo, casete y CD",
+    spotify: "https://open.spotify.com/album/1cvN5QA28nC5QYpjoksMGe?si=2GfuHa_7Qg68w2OoUgj7Lw",
+    descripcion: "Suelto, libre, sin collar. No respondés a nadie. Sos la energía de quien no puede ser domesticado. Cuando aullás, todo el barrio lo escucha."
+  },
+  {
+    nombre: "Cordero Atado",
+    anio: "1993 · Doble disco · Vinilo, casete y CD",
+    spotify: "https://open.spotify.com/album/3zUMPvVgeOb3Fx9SmTCU4m?si=5kLVSTRtSLWZgBvfnCY5wQ",
+    descripcion: "Complejo, doble, contradictorio. Sos las dos caras de la moneda al mismo tiempo. Tenés profundidad suficiente para llenarte un disco doble y todavía sobrar."
+  },
+  {
+    nombre: "Luzbelito",
+    anio: "1996 · Vinilo, casete y CD",
+    spotify: "https://open.spotify.com/album/5kk3PbroAezGBPucpoN4oC?si=nglbnQ5fTc6xKXJ4iSlcJw",
+    descripcion: "El ángel caído con más estilo del rock nacional. Sos alguien que conoce la oscuridad por dentro pero no la teme. Tu soledad tiene una dignidad feroz."
+  },
+  {
+    nombre: "Último Bondi a Finisterre",
+    anio: "1998 · Vinilo, casete y CD",
+    spotify: "https://open.spotify.com/intl-es/album/4AavSPysvEBXOr2Bipzi7q?si=c2_26ucwSXqhITOdjZzX9w",
+    descripcion: "Épico y melancólico. Sos el último tren que vale la pena tomar. Tenés algo de despedida, algo de gloria, algo de viaje sin regreso. Y eso es inmenso."
+  },
+  {
+    nombre: "Momo Sampler",
+    anio: "2000 · Vinilo, casete y CD",
+    spotify: "https://open.spotify.com/intl-es/album/0omWExUGprwvcvYwGh3Vr0?si=4Ao8sGJQFStUDeG8jQDyQ",
+    descripcion: "El cierre del ciclo. Sos alguien que entendió todo justo cuando terminaba. Reflexivo, cargado de historia y sin miedo al final. Sos el último acto y el primero del recuerdo."
+  }
+];
+
+const PREGUNTAS = [
+  {
+    frase: "Sonás a sexo.\nY no a cualquier sexo.\nSonás al sexo más delicioso. Ese que es chanchito y elegante a la vez.",
+    pesos: [4, 0, 5, 0, 3, 4, 0, 0, 0, 2]
+  },
+  {
+    frase: "Se trata de no olvidar el peligro que estar vivo entraña.\nSiempre. A cada puto instante.",
+    pesos: [3, 5, 0, 4, 0, 3, 4, 5, 3, 2]
+  },
+  {
+    frase: "Sos un hombre que se dedica full time a la emoción y estás recibiendo todo el tiempo una noticia ingrata sobre el estado de las cosas.",
+    pesos: [2, 3, 3, 2, 4, 0, 4, 5, 4, 3]
+  },
+  {
+    frase: "Oktubre: cambia el mundo para siempre. Tiene la contundencia de lo perfecto, no pifia un solo punto, es justo y exactamente lo que tiene que ser.",
+    pesos: [0, 5, 0, 3, 0, 0, 0, 4, 2, 0]
+  },
+  {
+    frase: "Asombramos a extraños queridos.\nVamos a ver qué es eso de asombrar a extraños queridos.",
+    pesos: [5, 0, 4, 2, 3, 4, 2, 0, 3, 4]
+  },
+  {
+    frase: "Nosotros sabemos muy bien dónde llevamos el dolor.",
+    pesos: [3, 4, 2, 4, 2, 4, 5, 5, 4, 3]
+  },
+  {
+    frase: "En realidad harías un viaje pretendiendo, sin dinero, llegar hasta Manaos y de ahí irte a Alaska y no sé qué mierda. Tomártelas, bah.",
+    pesos: [4, 0, 3, 0, 3, 5, 5, 2, 4, 3]
+  },
+  {
+    frase: "Somos mañosos. Nuestros gustos: ese es el precio de Los Redonditos.",
+    pesos: [5, 4, 5, 5, 5, 4, 5, 4, 5, 5]
+  }
+];
+
+const CITAS = [
+  { texto: "Cuando el fuego crezca quiero estar allí.", cancion: "Yo caníbal" },
+  { texto: "Mi racha de novato nunca cambiará.", cancion: "Yo caníbal" },
+  { texto: "Fijate de qué lado de la mecha te encontrás.", cancion: "Queso ruso" },
+  { texto: "Algo me late y no es mi corazón.", cancion: "Todo un palo" },
+  { texto: "Violencia es mentir.", cancion: "Nuestro amo juega al esclavo" },
+  { texto: "Yo sé que no puedo darte algo más que un par de promesas.", cancion: "Juguetes perdidos" },
+  { texto: "Rajando del amor detrás de un beso nuevo.", cancion: "GualichoRomance" },
+  { texto: "Estás cambiando más que yo, asusta un poco verte así.", cancion: "Juguetes perdidos" },
+  { texto: "Siempre tengo a mi lado a mi dios.", cancion: "Motor psico" },
+  { texto: "Esta vez por fin la prisión te va a gustar.", cancion: "Barbazul versus el amor letal" },
+  { texto: "Este asunto está desde ahora y para siempre en tus manos, nene.", cancion: "Juguetes perdidos" },
+  { texto: "La barca pasó y el río quedó al fin quieto.", cancion: "La pequeña novia del carioca" },
+  { texto: "Das un paso más y sos carne muerta.", cancion: "Shopping disco-zen" },
+  { texto: "No se entiende el menú pero la salsa abunda.", cancion: "Yo caníbal" },
+  { texto: "Saliste ya mil veces de la pista a respirar.", cancion: "Salando las heridas" },
+  { texto: "Así ves que hasta mi sombra brilla en esta ciudad.", cancion: "Rock yugular" },
+  { texto: "Viven temiendo despertar de sus sueños.", cancion: "Nuotattori professionisti" },
+  { texto: "Las reliquias huelen mal.", cancion: "Pensando como una acelga" },
+  { texto: "No sueño más con vos, ya cayó otra flor del cielo.", cancion: "La pequeña novia del carioca" },
+  { texto: "¡Maldición! Va a ser un día hermoso.", cancion: "Maldición, va a ser un día hermoso" },
+  { texto: "El mejor testigo se puede contradecir.", cancion: "Ladrón de mi cerebro" },
+  { texto: "Hay caballos que se mueren potros sin galopar.", cancion: "La bestia pop" },
+  { texto: "Esta es la peor cita.", cancion: "Divina TV führer" },
+  { texto: "¿Tiene usted para mí alguna luz en esta noche eterna?", cancion: "El árbol del gran bonete" },
+  { texto: "Verte feliz no es nada, es sólo un rock and roll del país.", cancion: "El rock del país" },
+  { texto: "Siempre fui menos que mi reputación.", cancion: "La hija del fletero" },
+  { texto: "La vida sin problemas es matar el tiempo a lo bobo.", cancion: "Luzbelito y las sirenas" },
+  { texto: "Voy jugando de acuerdo al dolor.", cancion: "Motor psico" },
+  { texto: "Lastimás tu corazón porque ella te ha abandonado.", cancion: "La dicha no es una cosa alegre" },
+  { texto: "Luzbelito sabe que su destino es de soledad.", cancion: "Luzbelito y las sirenas" },
+  { texto: "Dormís colgado en la rama que soldaste con primor.", cancion: "Es hora de levantarse, querido!" },
+  { texto: "De la nada a la gloria me voy.", cancion: "Motor psico" },
+  { texto: "Hay mucho misterio en tus ojos.", cancion: "Fusilados por la cruz roja" },
+  { texto: "Sin tus caricias, nena, ¿qué va a ser de mí?", cancion: "Mariposa Pontiac" },
+  { texto: "Las despedidas son esos dolores dulces.", cancion: "Gualicho" },
+  { texto: "Me voy a ir junto a vos bien lejos de este mundo.", cancion: "Scaramanzia" },
+  { texto: "Dice que el amor se muere y no dice más.", cancion: "Héroe del whisky" },
+  { texto: "Empezá ya la puta cosa y sé feroz.", cancion: "Sheriff" },
+  { texto: "El jean le aprieta la fresa y ella es la reina.", cancion: "Una piba con la remera de Greenpeace" },
+  { texto: "Mordí el anzuelo una vez más, siempre un iluso.", cancion: "Esa estrella era mi lujo" },
+  { texto: "Por primera vez tengo miedo de no hacer bien mi papel.", cancion: "Perdiendo el tiempo" },
+  { texto: "Es una de esas noches donde a todos nos gusta la misma bailarina.", cancion: "Ella baila con todos" },
+  { texto: "Tu gracia mete miedo mi amor.", cancion: "Ropa sucia" },
+  { texto: "Vivir sólo cuesta vida.", cancion: "Ropa sucia" },
+  { texto: "Sobrio no te puedo ni hablar, estoy perdido sin mi estupidez.", cancion: "Tarea fina" },
+  { texto: "Todavía su amor me da descargas.", cancion: "La hija del fletero" },
+  { texto: "Y hay algo en vos que está empezando a asustarte.", cancion: "Queso ruso" },
+  { texto: "Comen de la cajita feliz y bailan el pogo del payaso asesino.", cancion: "Pogo" },
+  { texto: "Demasiados los moretones, muy pocos encantamientos.", cancion: "Cruz diablo!" },
+  { texto: "El rock como todo llanto.", cancion: "Preso en mi ciudad" },
+  { texto: "Es endemoniadamente caro lo que sos.", cancion: "Rock para los dientes" },
+  { texto: "Rara vez esta vida tiene sentido, amor.", cancion: "Rock yugular" },
+  { texto: "Le prohibieron la manzana, sólo entonces la mordió.", cancion: "Fanfarria del cabrio" },
+  { texto: "Buena suerte y más que suerte.", cancion: "Vencedores vencidos" },
+  { texto: "El tipo maduró pronto y se pudrió bien temprano.", cancion: "Cruz diablo!" },
+  { texto: "Vamos negrita, bailá hasta el fin.", cancion: "Caña seca y membrillo" },
+  { texto: "Dos que se quieren, se dicen cualquier cosa.", cancion: "La hija del fletero" },
+  { texto: "Tenés la licencia para envenenarnos.", cancion: "Es hora de levantarse querido!" },
+  { texto: "Por primera vez vas a robar algo más que puta guita.", cancion: "Juguetes perdidos" },
+  { texto: "Mi vieja crió un idiota de corazón lunático.", cancion: "Nueva Roma" },
+  { texto: "Penas del corazón que duran siempre menos que las de prisión.", cancion: "Murga purga" },
+  { texto: "Tu careta es injusta.", cancion: "Lobo caído" },
+  { texto: "Cada día veo menos, creo, menos mal.", cancion: "Toxi taxi" },
+  { texto: "Tu esqueleto te trajo hasta aquí.", cancion: "Un ángel para tu soledad" },
+  { texto: "¿Cabe todo lo tuyo en una maldita valija?", cancion: "Blues de la artillería" },
+  { texto: "Banderas en tu corazón, yo quiero verlas ondeando.", cancion: "Juguetes perdidos" }
+];
+
+let preguntaActual = 0;
+let respuestas = [];
+let puntajes = new Array(DISCOS.length).fill(0);
+let seleccionActual = null;
+
+function citaRandom() {
+  return CITAS[Math.floor(Math.random() * CITAS.length)];
+}
+
+function init() {
+  const intro = citaRandom();
+  document.getElementById('citaIntroPar').textContent = intro.texto;
+  document.getElementById('citaIntroCancion').textContent = '— ' + intro.cancion;
+  mostrarPregunta();
+}
+
+function mostrarPregunta() {
+  seleccionActual = null;
+  const p = PREGUNTAS[preguntaActual];
+  const num = String(preguntaActual + 1).padStart(2, '0');
+  document.getElementById('numeroPregunta').textContent = 'PREGUNTA ' + num;
+  document.getElementById('frasePregunta').textContent = p.frase;
+
+  const botones = document.querySelectorAll('.escala-btn');
+  botones.forEach(b => {
+    b.classList.remove('activo');
+    b.disabled = false;
+  });
+  document.getElementById('btnSiguiente').classList.remove('visible');
+
+  const pct = Math.round((preguntaActual / PREGUNTAS.length) * 100);
+  document.getElementById('progresoFill').style.width = pct + '%';
+  document.getElementById('progresoTexto').textContent = 'Pregunta ' + (preguntaActual + 1) + ' de ' + PREGUNTAS.length;
+  document.getElementById('progresoNum').textContent = pct + '%';
+}
+
+function elegir(valor) {
+  seleccionActual = valor;
+  document.querySelectorAll('.escala-btn').forEach((b, i) => {
+    b.classList.toggle('activo', i + 1 === valor);
+  });
+  document.getElementById('btnSiguiente').classList.add('visible');
+}
+
+function siguiente() {
+  if (seleccionActual === null) return;
+
+  const p = PREGUNTAS[preguntaActual];
+  p.pesos.forEach((peso, i) => {
+    puntajes[i] += peso * seleccionActual;
+  });
+  respuestas.push(seleccionActual);
+  preguntaActual++;
+
+  if (preguntaActual < PREGUNTAS.length) {
+    document.getElementById('preguntaCard').style.opacity = '0';
+    setTimeout(() => {
+      mostrarPregunta();
+      document.getElementById('preguntaCard').style.opacity = '1';
+    }, 200);
+  } else {
+    mostrarResultado();
+  }
+}
+
+function mostrarResultado() {
+  document.getElementById('testSection').style.display = 'none';
+  document.getElementById('resultado').style.display = 'block';
+
+  const maxPuntaje = Math.max(...puntajes);
+  const idxGanador = puntajes.indexOf(maxPuntaje);
+  const disco = DISCOS[idxGanador];
+  const cita = citaRandom();
+
+  document.getElementById('resDisco').textContent = disco.nombre;
+  document.getElementById('resAnio').textContent = disco.anio;
+  document.getElementById('resDesc').textContent = disco.descripcion;
+  document.getElementById('resSpotify').href = disco.spotify;
+  document.getElementById('resCitaTexto').textContent = cita.texto;
+  document.getElementById('resCitaOrigen').textContent = '— ' + cita.cancion;
+
+  window._resultadoDisco = disco.nombre;
+}
+
+function reiniciar() {
+  preguntaActual = 0;
+  respuestas = [];
+  puntajes = new Array(DISCOS.length).fill(0);
+  seleccionActual = null;
+  document.getElementById('resultado').style.display = 'none';
+  document.getElementById('testSection').style.display = 'block';
+  document.getElementById('progresoFill').style.width = '0%';
+  mostrarPregunta();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function textoCompartir() {
+  const disco = window._resultadoDisco || 'un disco de Los Redondos';
+  return '¿Qué disco de Los Redondos sos? Yo soy "' + disco + '" 🎸 Hacé el test:';
+}
+
+function compartirTwitter() {
+  const url = encodeURIComponent(window.location.href);
+  const texto = encodeURIComponent(textoCompartir());
+  window.open('https://twitter.com/intent/tweet?text=' + texto + '&url=' + url, '_blank');
+}
+
+function compartirWhatsApp() {
+  const texto = encodeURIComponent(textoCompartir() + ' ' + window.location.href);
+  window.open('https://wa.me/?text=' + texto, '_blank');
+}
+
+function copiarLink() {
+  const texto = textoCompartir() + ' ' + window.location.href;
+  navigator.clipboard.writeText(texto).then(() => {
+    const btn = document.getElementById('btnCopiarTexto');
+    btn.textContent = '¡Copiado!';
+    setTimeout(() => { btn.textContent = 'Copiar link'; }, 2000);
+  });
+}
+
+init();
+</script>
+</body>
+</html>
