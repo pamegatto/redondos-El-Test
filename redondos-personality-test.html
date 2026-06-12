@@ -820,8 +820,7 @@ function mostrarResultado() {
   document.getElementById('testSection').style.display = 'none';
   document.getElementById('resultado').style.display = 'block';
 
-  const maxPuntaje = Math.max(...puntajes);
-  const idxGanador = puntajes.indexOf(maxPuntaje);
+ const idxGanador = Math.floor(Math.random() * DISCOS.length);
   const disco = DISCOS[idxGanador];
   const cita = citaRandom();
 
